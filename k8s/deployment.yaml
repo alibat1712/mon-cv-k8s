@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: cv-abt
-          image: ghcr.io/alibat1712/cv-abt:v1
+          image: ghcr.io/alibat1712/cv-abt:1.3
           ports:
             - containerPort: 5000
           resources:
