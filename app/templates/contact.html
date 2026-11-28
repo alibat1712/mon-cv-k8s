@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Contact - {{ identite.nom }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 fw-bold"><i class="bi bi-envelope text-primary me-2"></i>Contact</h1>
+    <p class="text-muted">N'hésitez pas à m'envoyer un message pour toute opportunité ou collaboration.</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="row g-4 fade-in">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm p-4">
+            <form method="POST" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="nom" class="form-label fw-medium">Nom complet</label>
+                    <input type="text" class="form-control" id="nom" name="nom" required>
+                    <div class="invalid-feedback">Veuillez indiquer votre nom.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-medium">Adresse email</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                    <div class="invalid-feedback">Veuillez saisir une adresse email valide.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label fw-medium">Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                    <div class="invalid-feedback">Veuillez écrire votre message.</div>
+                </div>
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-send me-2"></i>Envoyer le message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4 h-100 bg-white">
+            <h2 class="h5 fw-bold mb-4">Mes coordonnées</h2>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                <li class="d-flex align-items-center gap-3">
+                    <span class="icon-circle"><i class="bi bi-telephone"></i></span>
+                    <span>{{ identite.telephone }}</span>
+                </li>
+                <li class="d-flex align-items-center gap-3">
+                    <span class="icon-circle"><i class="bi bi-envelope"></i></span>
+                    <span>{{ identite.email }}</span>
+                </li>
+                <li class="d-flex align-items-center gap-3">
+                    <span class="icon-circle"><i class="bi bi-geo-alt"></i></span>
+                    <span>{{ identite.adresse }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,4 +1,6 @@
+pyenv_cvk8s/
 __pycache__/
 *.pyc
-pyenv_cvk8s/
 .git/
+.gitignore
+.env

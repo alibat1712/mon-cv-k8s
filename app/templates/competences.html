@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Compétences - {{ identite.nom }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 fw-bold"><i class="bi bi-cpu text-primary me-2"></i>Compétences</h1>
+    <p class="text-muted">Domaines d'expertise technique et outils maîtrisés.</p>
+</div>
+
+<div class="row g-4 fade-in">
+    {% for categorie, liste in competences.items() %}
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100 p-4">
+            <h2 class="h5 fw-bold mb-4 text-primary">{{ categorie }}</h2>
+            {% for comp in liste %}
+            <div class="mb-3">
+                <div class="d-flex justify-content-between small fw-medium mb-1">
+                    <span>{{ comp.nom }}</span>
+                    <span class="text-muted">{{ comp.niveau }}%</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-primary rounded-pill"
+                         role="progressbar"
+                         style="width: {{ comp.niveau }}%"
+                         aria-valuenow="{{ comp.niveau }}"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

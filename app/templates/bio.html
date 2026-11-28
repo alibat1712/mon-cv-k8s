@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Bio - {{ identite.nom }}{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm p-4 p-md-5 fade-in">
+    <div class="row align-items-center g-4">
+        <!-- Photo de profil -->
+        <div class="col-md-4 text-center">
+            <img src="{{ url_for('static', filename=identite.photo) }}"
+                onerror="this.src='https://ui-avatars.com/api/?name={{ identite.nom | urlencode }}&size=240&background=2563eb&color=fff'"
+                alt="Photo de {{ identite.nom }}" class="profile-photo shadow-sm">
+        </div>
+
+        <!-- Présentation -->
+        <div class="col-md-8">
+            <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill">
+                Disponible pour échanger
+            </span>
+            <h1 class="fw-bold mb-1">{{ identite.nom }}</h1>
+            <h2 class="h5 text-muted fw-normal mb-3">{{ identite.titre }}</h2>
+            <p class="lead fs-6 text-secondary mb-3">{{ identite.accroche }}</p>
+            <p class="text-body-secondary lh-lg mb-4">{{ identite.bio }}</p>
+
+            <!-- Coordonnées -->
+            <div class="row g-3 pt-3 border-top">
+                <div class="col-sm-6 col-lg-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-telephone text-primary fs-5"></i>
+                        <div>
+                            <small class="text-muted d-block">Téléphone</small>
+                            <a href="tel:{{ identite.telephone }}" class="text-decoration-none text-dark fw-medium">
+                                {{ identite.telephone }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-envelope text-primary fs-5"></i>
+                        <div>
+                            <small class="text-muted d-block">Email</small>
+                            <span class="fw-medium copy-trigger" data-copy="{{ identite.email }}"
+                                title="Cliquer pour copier">
+                                {{ identite.email }} <i class="bi bi-copy small text-muted ms-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-lg-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-geo-alt text-primary fs-5"></i>
+                        <div>
+                            <small class="text-muted d-block">Adresse</small>
+                            <span class="fw-medium">{{ identite.adresse }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Boutons d'action -->
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <a href="{{ url_for('telecharger_cv') }}" class="btn btn-primary px-4">
+                    <i class="bi bi-download me-2"></i>Télécharger mon CV (PDF)
+                </a>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-envelope me-2"></i>Me contacter
+                </a>
+                {% if identite.github %}
+                <a href="{{ identite.github }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark px-4">
+                    <i class="bi bi-github me-2"></i>GitHub
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
