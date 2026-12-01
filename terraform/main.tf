@@ -94,3 +94,14 @@ resource "aws_instance" "k3s_node" {
     Name = "cv-abt-k3s-node"
   }
 }
+
+# Ajout d'une Elastic IP
+resource "aws_eip" "k3s_eip" {
+  instance = aws_instance.k3s_node.id
+  domain   = "vpc"
+
+  tags = {
+    Name = "cv-abt-k3s-eip"
+  }
+}
+
