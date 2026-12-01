@@ -1,0 +1,25 @@
+#J'utilise le plugin aws_ec2 de la collection amazon.aws 
+plugin: amazon.aws.aws_ec2
+
+#Je recupère la VM taggée Name = cv-abt-k3s-node
+filters: 
+  tag:Name: cv-abt-k3s-node
+  instance-state-name: running
+
+#Le profil aws cli à utiliser pour se connecter à AWS
+profile: alibat
+
+#Les regions concernées (ici une seule)
+regions: 
+  - eu-west-3
+
+#Dans mon playbook j'ai mis comme host cible k3s_server, cette ligne permettra de cibler le bon server
+groups:
+  k3s_server: ec2_tags.Name == 'cv-abt-k3s-node'
+
+
+# Variables de connexion SSH - becareful to put user and private key within quotes 
+compose:
+  ansible_host: public_ip_address
+  ansible_user: "'ubuntu'"
+  ansible_ssh_private_key_file: "'/home/alibat/.ssh/mon-cv-k8s'"
