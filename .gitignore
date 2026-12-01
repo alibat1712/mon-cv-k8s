@@ -8,6 +8,7 @@ pyenv_cvk8s/
 *.tfstate
 *.tfstate.*
 *.tfvars
+terraform/.terraform.lock.hcl
 
 # Kubernetes / Clés (sécurité)
 kubeconfig
@@ -16,3 +17,6 @@ kubeconfig
 # Inventaire ansible
 .ansible/inventory.ini
 .ansible/inventory.aws_ec2.yml
+
+.devcontainer/
+
