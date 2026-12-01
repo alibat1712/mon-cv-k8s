@@ -12,3 +12,7 @@ pyenv_cvk8s/
 # Kubernetes / Clés (sécurité)
 kubeconfig
 *.pem
+
+# Inventaire ansible
+.ansible/inventory.ini
+.ansible/inventory.aws_ec2.yml
