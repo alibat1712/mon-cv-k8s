@@ -1,20 +1,31 @@
-data "aws_ami" "rhel" {
+#data "aws_ami" "rhel" {
+#  most_recent = true
+#  owners      = ["309956199498"]
+#
+#  filter {
+#    name   = "name"
+#    values = ["RHEL-9.*_HVM-*-x86_64-*-GP3"]
+#  }
+#
+#  filter {
+#    name   = "virtualization-type"
+#    values = ["hvm"]
+#  }
+#
+#  filter {
+#    name   = "root-device-type"
+#    values = ["ebs"]
+#  }
+#}
+
+#Récupération de l'image d'ubuntu
+data "aws_ami" "ubuntu" {
   most_recent = true
-  owners      = ["309956199498"]
+  owners      = ["099720109477"]
 
   filter {
     name   = "name"
-    values = ["RHEL-9.*_HVM-*-x86_64-*-GP3"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
-
-  filter {
-    name   = "root-device-type"
-    values = ["ebs"]
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
   }
 }
 
@@ -71,7 +82,7 @@ resource "aws_security_group" "k3s_sg" {
 
 # Instance EC2 qui héberge k3s
 resource "aws_instance" "k3s_node" {
-  ami                    = data.aws_ami.rhel.id
+  ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
   key_name               = aws_key_pair.deployer.key_name
   vpc_security_group_ids = [aws_security_group.k3s_sg.id]
