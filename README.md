@@ -16,12 +16,12 @@ Application web développée en Python (**Flask**) exposant mon CV, conteneuris�
 
 ```mermaid
 flowchart LR
-    User([Visiteur HTTPS]) -->|Résolution DNS A| OVH[OVHcloud DNS<br/>aliounebadarathiam.dev]
-    OVH -->|Elastic IP fixe| SG[AWS Security Group<br/>80 / 443 publics<br/>22 / 6443 IP admin]
-    SG --> Traefik[Ingress Controller Traefik<br/>Redirection HTTPS + Let's Encrypt]
-    Traefik --> Svc[Service ClusterIP<br/>Port 80 → 5000]
-    Svc --> Pod1[Pod 1 : Flask + Gunicorn]
-    Svc --> Pod2[Pod 2 : Flask + Gunicorn]
+    User(["Visiteur HTTPS"]) -->|"Résolution DNS A"| OVH["OVHcloud DNS<br/>aliounebadarathiam.dev"]
+    OVH -->|"Elastic IP fixe"| SG["AWS Security Group<br/>80 / 443 publics<br/>22 / 6443 IP admin"]
+    SG --> Traefik["Ingress Controller Traefik<br/>Redirection HTTPS + Let's Encrypt"]
+    Traefik --> Svc["Service ClusterIP<br/>Port 80 -> 5000"]
+    Svc --> Pod1["Pod 1 : Flask + Gunicorn"]
+    Svc --> Pod2["Pod 2 : Flask + Gunicorn"]
 ```
 
 ### Choix techniques
