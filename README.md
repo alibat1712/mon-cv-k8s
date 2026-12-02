@@ -14,15 +14,8 @@ Application web développée en Python (**Flask**) exposant mon CV, conteneuris�
 
 ## Architecture & Flux Réseau
 
-```mermaid
-flowchart LR
-    User(["Visiteur HTTPS"]) -->|"Résolution DNS A"| OVH["OVHcloud DNS<br/>aliounebadarathiam.dev"]
-    OVH -->|"Elastic IP fixe"| SG["AWS Security Group<br/>80 / 443 publics<br/>22 / 6443 IP admin"]
-    SG --> Traefik["Ingress Controller Traefik<br/>Redirection HTTPS + Let's Encrypt"]
-    Traefik --> Svc["Service ClusterIP<br/>Port 80 -> 5000"]
-    Svc --> Pod1["Pod 1 : Flask + Gunicorn"]
-    Svc --> Pod2["Pod 2 : Flask + Gunicorn"]
-```
+<img width="2983" height="376" alt="mermaid-diagram-2026-12-02-124321" src="https://github.com/user-attachments/assets/7e7cde0b-ccf9-400a-8f20-1b2b340d15f2" />
+
 
 ### Choix techniques
 | Couche | Technologie | Rôle & Justification |
