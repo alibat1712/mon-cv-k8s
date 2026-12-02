@@ -1,7 +1,14 @@
 import os
 from flask import (
-    Flask, render_template, request, flash,
-    redirect, url_for, send_from_directory, abort, jsonify
+    Flask,
+    render_template,
+    request,
+    flash,
+    redirect,
+    url_for,
+    send_from_directory,
+    abort,
+    jsonify,
 )
 
 app = Flask(__name__)
@@ -12,16 +19,34 @@ CV_DATA = {
         "nom": "Alioune Badara THIAM",
         "titre": "Ingénieur Production IT",
         "accroche": "Passionné par l'automatisation et intéressé par devenir un expert DevOps.",
-        "bio": (
-                "J'ai un Master 2 en Informatique dans la spécialité Systèmes d'Informations Répartis. "
-                "Je cumule une expérience d'un peu plus de 15 années dans la production bancaire. "
-                "J’ai travaillé pour de grands groupes bancaires que sont notamment la Société Générale (Sénégal, Côte d'Ivoire) et la BNP Paribas (France). "
-                "J’ai contribué dans plusieurs projets de migration CBS en tant que responsable de chantiers techniques (mise en place de socle technique, intégration applicative, automatisation, ...). "
-                "J’ai un bon niveau de communication (orale et rédactionnelle) en anglais technique, suffisant pour me permettre d’échanger avec des équipes anglophones dans le cadre de meeting, de handover, pour rédiger des documents techniques et lors de la résolution d’incidents. "
-                "Je m'oriente de plus en plus vers le DevOps avec comme ambition de devenir un expert DevOps sur la partie Automation. "
-                "Le présent site a été développé avec un framework Python (Flask) et s'appuie sur une stack comprenant: Ansible, Terraform, Kubernetes et AWS. "
-                "Le code associé est présent au niveau du dépôt Github dont vous pouvez suivre le lien indiqué ici"
-        ),
+        "bio": [
+            {
+                "text": "J'ai un Master 2 en Informatique dans la spécialité Systèmes d'Informations Répartis."
+            },
+            {
+                "text": "Je cumule une expérience d'un peu plus de 15 années dans la production bancaire."
+            },
+            {
+                "text": "J’ai travaillé pour de grands groupes bancaires que sont notamment la Société Générale (Sénégal, Côte d'Ivoire) et la BNP Paribas (France)."
+            },
+            {
+                "text": "J’ai contribué dans plusieurs projets de migration CBS en tant que responsable de chantiers techniques (mise en place de socle technique, intégration applicative, automatisation, ...)."
+            },
+            {
+                "text": "J’ai un bon niveau de communication (orale et rédactionnelle) en anglais technique, suffisant pour me permettre d’échanger avec des équipes anglophones dans le cadre de meeting, de handover, pour rédiger des documents techniques et lors de la résolution d’incidents."
+            },
+            {
+                "text": "Je m'oriente de plus en plus vers le DevOps avec comme ambition de devenir un expert DevOps sur la partie Automation."
+            },
+            {
+                "text": "Le présent site a été développé avec un framework Python (Flask) et s'appuie sur une stack comprenant : Ansible, Terraform, Kubernetes et AWS."
+            },
+            {
+                "text": "Le code associé est présent au niveau du dépôt GitHub dont vous pouvez suivre le lien indiqué",
+                "link_text": "ici",
+                "link_url": "https://github.com/alibat1712/mon-cv-k8s",
+            },
+        ],
         "telephone": "+33 7 86 94 33 84",
         "email": "baduthiam@gmail.com",
         "adresse": "Dammarie-Les-Lys, Île-de-France, France",
@@ -40,8 +65,8 @@ CV_DATA = {
                 "Gestion des incidents de niveau 2 et des requêtes techniques",
                 "Automatisation des tâches d'exploitation via Shell scripting",
                 "Préparation des environnements de staging pour déploiement des releases majeures (Dress Rehearsal)",
-                "Astreintes."
-            ]
+                "Astreintes.",
+            ],
         },
         {
             "poste": "Team Lead Service Bureau Technique",
@@ -57,8 +82,8 @@ CV_DATA = {
                 "Validation des changements techniques majeurs durant les CAB.",
                 "Supervision des activités des ingénieurs de production.",
                 "Coaching et montée en compétences des ingénieurs de production.",
-                "Déclinaison des objectifs, staffing des ressources et pilotage du budget."
-            ]
+                "Déclinaison des objectifs, staffing des ressources et pilotage du budget.",
+            ],
         },
         {
             "poste": "Team Lead Service Bureau Technique",
@@ -74,8 +99,8 @@ CV_DATA = {
                 "Validation des changements techniques majeurs durant les CAB.",
                 "Supervision des activités des ingénieurs de production.",
                 "Coaching et montée en compétences des ingénieurs de production.",
-                "Déclinaison des objectifs, staffing des ressources et pilotage du budget."
-            ]
+                "Déclinaison des objectifs, staffing des ressources et pilotage du budget.",
+            ],
         },
         {
             "poste": "Ingénieur de Production",
@@ -96,8 +121,8 @@ CV_DATA = {
                 "Automatisation du plan batch.",
                 "Rédaction des dossiers d’exploitation et formation des exploitants.",
                 "Traitement des incidents techniques sur les environnements de tests.",
-                "Maintien en condition opérationnelle des environnements de production."
-            ]
+                "Maintien en condition opérationnelle des environnements de production.",
+            ],
         },
         {
             "poste": "Pilote d’exploitation",
@@ -108,9 +133,9 @@ CV_DATA = {
                 "Lancement et surveillance des traitements batch (Fin de journée, Fin de mois, Apurements de données)",
                 "Optimisation des traitements batch en relation avec les équipes N2 et les éditeurs",
                 "Fourniture des éditions liés aux traitements planifiées aux filiales",
-                "Support technique N1 aux utilisateurs (incidents, demandes courantes)"
-            ]
-        }
+                "Support technique N1 aux utilisateurs (incidents, demandes courantes)",
+            ],
+        },
     ],
     "diplomes": [
         {
@@ -118,100 +143,100 @@ CV_DATA = {
             "organisme": "Université Cheikh Anta DIOP de Dakar",
             "annee": "2009",
             "type": "Diplôme",
-            "lien": None
+            "lien": None,
         },
         {
             "intitule": "Licence en Systèmes d’informations répartis",
             "organisme": "Université Cheikh Anta DIOP de Dakar",
             "annee": "2007",
             "type": "Diplôme",
-            "lien": None
+            "lien": None,
         },
         {
             "intitule": "Diplôme Universitaire de Technologie en Génie informatique",
             "organisme": "Ecole Supérieure Polytechnique de Dakar",
             "annee": "2026",
             "type": "Diplôme",
-            "lien": None
+            "lien": None,
         },
         {
             "intitule": "Baccalauréat Scientifique",
             "organisme": "Lycée El Hadj Malick SY de Thiès",
             "annee": "2004",
             "type": "Diplôme",
-            "lien": None
+            "lien": None,
         },
         {
             "intitule": "HashiCorp Certified: Terraform Associate 004",
             "organisme": "HashiCorp",
             "annee": "2026",
             "type": "Certification",
-            "lien": "https://www.credly.com/badges/d054a9d8-260f-4d75-8735-8f4e7c38b404/public_url"
+            "lien": "https://www.credly.com/badges/d054a9d8-260f-4d75-8735-8f4e7c38b404/public_url",
         },
         {
             "intitule": "AWS Cloud Practitionner",
             "organisme": "Amazon Web Services",
             "annee": "2021",
             "type": "Certification",
-            "lien": "https://www.credly.com/badges/886ea96a-6bc7-4b4a-8fe3-6359ae25aabd/public_url"
+            "lien": "https://www.credly.com/badges/886ea96a-6bc7-4b4a-8fe3-6359ae25aabd/public_url",
         },
         {
             "intitule": "Python for Data Science and AI",
             "organisme": "IBM & Coursera",
             "annee": "2020",
             "type": "Certification",
-            "lien": "https://www.credly.com/badges/47745cc5-4a03-493b-a468-13610f6fb53d/linked_in_profile"
+            "lien": "https://www.credly.com/badges/47745cc5-4a03-493b-a468-13610f6fb53d/linked_in_profile",
         },
         {
             "intitule": "Chatbot Building Essentials",
             "organisme": "IBM & Coursera",
             "annee": "2020",
             "type": "Certification",
-            "lien": "https://www.credly.com/badges/6b8f8e1f-5172-49e7-a2fb-279a1014e605/linked_in_profile"
+            "lien": "https://www.credly.com/badges/6b8f8e1f-5172-49e7-a2fb-279a1014e605/linked_in_profile",
         },
         {
             "intitule": "IBM Applied AI Professional Certificate",
             "organisme": "IBM & Coursera",
             "annee": "2020",
             "type": "Certification",
-            "lien": "https://www.credly.com/badges/06c6ce13-23f4-49e1-98c3-add25e7a3eec?source=linked_in_profile"
+            "lien": "https://www.credly.com/badges/06c6ce13-23f4-49e1-98c3-add25e7a3eec?source=linked_in_profile",
         },
         {
             "intitule": "Kubernetes Administrator with Practice Tests",
             "organisme": "UDEMY",
             "annee": "2026",
-            "type": "Formation non certifiante"
+            "type": "Formation non certifiante",
         },
         {
             "intitule": "Ansible : Initiation",
             "organisme": "DAWAN Education - FRANCE",
             "annee": "2024",
-            "type": "Formation non certifiante"
+            "type": "Formation non certifiante",
         },
         {
             "intitule": "Oracle 12c Database Administration",
             "organisme": "SOCITECH - Côte d'Ivoire",
             "annee": "2022",
-            "type": "Formation non certifiante"
+            "type": "Formation non certifiante",
         },
         {
             "intitule": "Gestion du temps et des priorités",
             "organisme": "Cabinet FOCUS - Côte d'Ivoire",
             "annee": "2021",
-            "type": "Formation non certifiante"
+            "type": "Formation non certifiante",
         },
         {
             "intitule": "Management de proximité",
             "organisme": "Cabinet FOCUS - Côte d'Ivoire",
             "annee": "2020",
-            "type": "Formation non certifiante"
+            "type": "Formation non certifiante",
         },
         {
             "intitule": "Administration de base de données Informix 11.7",
             "organisme": "Aequasys - Rwanda",
             "annee": "2017",
-            "type": "Formation non certifiante"
-        }
+            "type": "Formation non certifiante",
+        },
     ],
     "competences": {
         "Langage de scripting": [
@@ -269,9 +294,8 @@ CV_DATA = {
         "Intelligence Artificielle": [
             {"nom": "Chatbot building with IBM Watson", "niveau": 65},
             {"nom": "Simple Neural Network with Python", "niveau": 65},
-
-        ]
-    }
+        ],
+    },
 }
 
 
@@ -282,17 +306,27 @@ def bio():
 
 @app.route("/experiences")
 def experiences():
-    return render_template("experiences.html", experiences=CV_DATA["experiences"], identite=CV_DATA["identite"])
+    return render_template(
+        "experiences.html",
+        experiences=CV_DATA["experiences"],
+        identite=CV_DATA["identite"],
+    )
 
 
 @app.route("/diplomes")
 def diplomes():
-    return render_template("diplomes.html", diplomes=CV_DATA["diplomes"], identite=CV_DATA["identite"])
+    return render_template(
+        "diplomes.html", diplomes=CV_DATA["diplomes"], identite=CV_DATA["identite"]
+    )
 
 
 @app.route("/competences")
 def competences():
-    return render_template("competences.html", competences=CV_DATA["competences"], identite=CV_DATA["identite"])
+    return render_template(
+        "competences.html",
+        competences=CV_DATA["competences"],
+        identite=CV_DATA["identite"],
+    )
 
 
 @app.route("/contact", methods=["GET", "POST"])
@@ -311,6 +345,7 @@ def contact():
 
     return render_template("contact.html", identite=CV_DATA["identite"])
 
+
 @app.route("/telecharger-cv")
 def telecharger_cv():
     dossier_files = os.path.join(app.root_path, "static", "files")
@@ -324,12 +359,14 @@ def telecharger_cv():
         directory=dossier_files,
         path=nom_fichier,
         as_attachment=True,
-        download_name=f"CV_{nom_propre}.pdf"
+        download_name=f"CV_{nom_propre}.pdf",
     )
+
 
 @app.route("/health")
 def health():
     return jsonify(status="ok"), 200
+
 
 if __name__ == "__main__":
     app.run(debug=True)
