@@ -19,15 +19,18 @@
             <h1 class="fw-bold mb-1">{{ identite.nom }}</h1>
             <h2 class="h5 text-muted fw-normal mb-3">{{ identite.titre }}</h2>
             <p class="lead fs-6 text-secondary mb-3">{{ identite.accroche }}</p>
-            <!-- Bio sous forme de liste à puces -->
-            <ul class="text-body-secondary lh-lg ps-3 mb-4">
+            <!-- Bio sous forme de liste avec icônes -->
+            <ul class="list-unstyled text-body-secondary lh-lg mb-4">
                 {% for item in identite.bio %}
-                <li class="mb-2">
-                    {{ item.text }}
-                    {% if item.link_url %}
-                    <a href="{{ item.link_url }}" target="_blank" rel="noopener noreferrer"
-                        class="text-primary fw-medium text-decoration-none">{{ item.link_text }}</a>.
-                    {% endif %}
+                <li class="d-flex align-items-start gap-2 mb-2">
+                    <i class="bi bi-check-circle-fill text-primary flex-shrink-0 mt-1"></i>
+                    <span>
+                        {{ item.text }}
+                        {% if item.link_url %}
+                        <a href="{{ item.link_url }}" target="_blank" rel="noopener noreferrer"
+                            class="text-primary fw-medium text-decoration-none">{{ item.link_text }}</a>.
+                        {% endif %}
+                    </span>
                 </li>
                 {% endfor %}
             </ul>
