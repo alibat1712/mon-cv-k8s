@@ -17,6 +17,7 @@ spec:
       containers:
         - name: cv-abt
           image: ghcr.io/alibat1712/cv-abt:1.3
+          imagePullPolicy : Always  #Comme ça a chaque fois que je relance le deployment avec kubectl rollout, il télécharge encore l'image
           ports:
             - containerPort: 5000
           resources:
