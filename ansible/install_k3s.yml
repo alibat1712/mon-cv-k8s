@@ -2,55 +2,8 @@
 - name: 'Installation de K3s sur mon serveur Ubuntu AWS'
   hosts: k3s_server
   become: yes
-  
-  tasks:
-    #- name: 'Desactivation de ufw comme pre-requis recommande'
-    #  ansible.builtin.command: sudo ufw disable
-    
-    - name: 'Installer curl avec apt'
-      ansible.builtin.apt:
-        name: curl
-        state: present
-        update_cache: yes     
-        
-    - name: 'Installer et configurer k3s'
-      ansible.builtin.shell: 
-        cmd: curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--tls-san {{ ansible_host | default(inventory_hostname) }} --write-kubeconfig-mode 644" sh -
-        creates: /etc/rancher/k3s/config.yaml
-  
-    - name: 'Check du service k3s'
-      ansible.builtin.service:
-        name: k3s
-        state: started
-        enabled: yes
-
-    - name: 'Add tls-san block to k3s config'
-      ansible.builtin.blockinfile:
-        path: /etc/rancher/k3s/config.yaml
-        create: true
-        mode: '0644'
-        block: |
-          tls-san:
-            - {{ ansible_host | default(inventory_hostname) }}
-      become: true
-
-    - name: 'Verifier que le service k3s est restarté après mis à jour du config'
-      ansible.builtin.service:
-        name: k3s
-        state: restarted
-        enabled: yes
-        
-    - name: 'Verification avec check des nodes k8s'
-      ansible.builtin.command: /usr/local/bin/kubectl get nodes
-      register: result
-       
-    - name: 'Affichage du statut des nodes k8S'
-      ansible.builtin.debug:
-        var: result
-
-    - name: 'Copie du fichier kubeconfig depuis le serveur pour un acces en local'
-      become: true
-      ansible.builtin.fetch:
-        src: /etc/rancher/k3s/k3s.yaml
-        dest: /home/alibat/mon-cv-k8s/kubeconfig
-        flat: true
+  roles:
+    - install_curl
+    - install_configure_k3s
+    - kubeconfig_copy
+ 
