@@ -1,0 +1,6 @@
+- name: 'Copie du fichier kubeconfig depuis le serveur pour un acces en local'
+  become: true
+  ansible.builtin.fetch:
+    src: /etc/rancher/k3s/k3s.yaml
+    dest: /home/alibat/mon-cv-k8s/kubeconfig
+    flat: true

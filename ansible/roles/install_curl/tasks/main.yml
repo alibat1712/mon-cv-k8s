@@ -1,0 +1,5 @@
+- name: 'Installer curl avec apt'
+  ansible.builtin.apt:
+    name: curl
+    state: present
+    update_cache: yes   
